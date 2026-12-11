@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CATÁLOGO DE PRODUCTOS — Siemens Energy
+   CATÁLOGO DE PRODUCTOS — Omterra (antes Siemens Energy)
    --------------------------------------------------------------------------
    Selección inicial tomada del catálogo general de IP7 (productos, precios,
    códigos y descripciones reales). Para agregar/editar un producto:

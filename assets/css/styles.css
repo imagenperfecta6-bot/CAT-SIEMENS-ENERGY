@@ -214,7 +214,7 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
   padding:0 28px; gap:20px;
 }
 .brand{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
-.brand-logo{ height:34px; width:auto; }
+.brand-logo{ height:32px; width:auto; }
 .brand-logo.logo-dark{ display:none; }
 :root[data-theme="dark"] .brand-logo.logo-light{ display:none; }
 :root[data-theme="dark"] .brand-logo.logo-dark{ display:block; }
@@ -230,6 +230,15 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
   text-transform:uppercase; color:var(--purple); margin-top:2px;
 }
 :root[data-theme="dark"] .brand-wordmark small{ color:#fff; }
+/* Con el logo de Omterra, el wordmark queda solo como subtítulo "Catálogo · by IP7". */
+.brand-wordmark{ padding-left:12px; border-left:1px solid var(--border); }
+.brand-wordmark small{ margin-top:0; }
+/* Logo de Omterra en el hero: morado de día, blanco de noche (con la barra de colores). */
+.hero-title-brand .hero-logo{ width:clamp(200px, 40vw, 520px); height:auto; margin:0 auto; filter:drop-shadow(0 2px 14px rgba(255,255,255,.55)); }
+.hero-title-brand .hero-logo-dark{ display:none; }
+:root[data-theme="dark"] .hero-title-brand .hero-logo-light{ display:none; }
+:root[data-theme="dark"] .hero-title-brand .hero-logo-dark{ display:block; filter:drop-shadow(0 2px 18px rgba(0,0,0,.55)); }
+.footer-contact-name{ color:var(--text-faint); font-size:.85em; }
 
 .nav-links{ display:flex; align-items:center; gap:28px; }
 .nav-links a{

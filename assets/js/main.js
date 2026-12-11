@@ -10,7 +10,7 @@ const CONFIG = {
 // campo `minQty` en products.js.
 const DEFAULT_MIN_QTY = 5;
 
-// Ejecutivo de cuenta dedicado a Siemens Energy — todas las solicitudes de
+// Ejecutivo de cuenta dedicado a Omterra — todas las solicitudes de
 // cotización (correo) y los botones "Hablar con un ejecutivo" van directo
 // a esta persona. Si en algún momento cambia el ejecutivo asignado, solo
 // hay que editar este objeto.
@@ -539,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (e) {}
   // Todos los botones de WhatsApp van directo al ejecutivo de cuenta asignado.
-  const whatsappGreeting = "Hola, vengo del catálogo de Siemens Energy y quisiera asesoría.";
+  const whatsappGreeting = "Hola, vengo del catálogo de Omterra y quisiera asesoría.";
   const whatsappLink = `https://wa.me/${ACCOUNT_EXECUTIVE.phone}?text=${encodeURIComponent(whatsappGreeting)}`;
   document.querySelectorAll(".js-open-whatsapp").forEach((el) =>
     el.addEventListener("click", (e) => {
@@ -617,7 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : formatPrice(grandTotal) + (hasQuoteOnlyItem ? " + ítems de cotización especial" : "");
 
     const mensaje =
-      `Solicitud de cotización — Catálogo Siemens Energy\n\n` +
+      `Solicitud de cotización — Catálogo Omterra\n\n` +
       `Comercial: ${ACCOUNT_EXECUTIVE.name}\n\n` +
       `Nombre: ${formData.nombre}\n` +
       `Empresa: ${formData.empresa}\n` +
@@ -661,7 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validateForm()) return;
     const payload = buildQuotePayload(getFormData());
     // sendQuoteRequest(payload); // <- conecta aquí tu backend/API cuando esté listo
-    const subject = encodeURIComponent("Solicitud de cotización — Catálogo Siemens Energy");
+    const subject = encodeURIComponent("Solicitud de cotización — Catálogo Omterra");
     const body = encodeURIComponent(payload.mensaje);
     window.location.href = `mailto:${ACCOUNT_EXECUTIVE.email}?cc=${CONFIG.quoteEmail}&subject=${subject}&body=${body}`;
     showToast(`Abriendo tu cliente de correo para enviar la solicitud a ${ACCOUNT_EXECUTIVE.name}…`);
