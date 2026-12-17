@@ -1103,3 +1103,6 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
   .has-launch .theme-toggle{ padding:7px; }
   .has-launch .hamburger{ width:32px; }
 }
+
+/* Fotos nuevas en .webp sobre fondo blanco: se muestran completas aunque no sean cuadradas. */
+.card-media img[src$=".webp"]{ object-fit:contain; background:#fff; }

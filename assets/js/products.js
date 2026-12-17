@@ -55,7 +55,7 @@ const PRODUCTS = [
       { qty: "51 a 100", price: 93500 },
       { qty: "101 o más", price: 89000 },
     ],
-    images: ["assets/img/productos/power-bank-10000.jpg"],
+    images: ["assets/img/productos/power-bank-10000.webp"],
   },
   {
     id: "power-bank-20000",
@@ -65,10 +65,7 @@ const PRODUCTS = [
     description: "Banco de energía de 20.000 mAh compatible con cualquier dispositivo alimentado por USB. Pantalla LED para seguimiento preciso del nivel de batería y chip inteligente de carga segura.",
     features: ["20.000 mAh", "Pantalla LED", "Chip de carga inteligente"],
     minQty: 10,
-    images: [
-      "assets/img/productos/power-bank-20000.jpg",
-      "assets/img/productos/power-bank-20000-2.jpg",
-    ],
+    images: ["assets/img/productos/power-bank-20000.webp"],
   },
   {
     id: "memoria-usb-swivel-of163",
@@ -84,7 +81,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 18500 },
     ],
     images: [
-      "assets/img/productos/memoria-usb-swivel-of163.jpg",
+      "assets/img/productos/memoria-usb-swivel-of163.webp",
       "assets/img/productos/memoria-usb-swivel-of163-2.jpg",
     ],
   },
@@ -132,10 +129,7 @@ const PRODUCTS = [
     description: "Diseño sin cables, mini batería incorporada de 30mAh en cada auricular, con canal individual izquierdo y derecho, tanto el izquierdo como el derecho están habilitados para Bluetooth, se pueden usar por separado o se pueden usar como un solo par. El estuche funciona como cargador, con batería incorporada de 200mAh. Rango Bluetooth de 8 a 10 mts sin interferencia.",
     features: ["Sin cables", "Estuche cargador 200mAh", "Bluetooth 8 a 10 m"],
     minQty: 10,
-    images: [
-      "assets/img/productos/audifonos-bluetooth-air-i7-te282.jpg",
-      "assets/img/productos/audifonos-bluetooth-air-i7-te282-2.jpg",
-    ],
+    images: ["assets/img/productos/audifonos-bluetooth-air-i7-te282.webp"],
   },
   {
     id: "audifonos-wireless-crest-te738",
@@ -146,8 +140,8 @@ const PRODUCTS = [
     features: ["Bluetooth 5.4", "Mandos touch", "4 h de reproducción"],
     minQty: 10,
     images: [
+      "assets/img/productos/audifonos-wireless-crest-te738.webp",
       "assets/img/productos/audifonos-wireless-crest-te738.jpg",
-      "assets/img/productos/audifonos-wireless-crest-te738-2.jpg",
     ],
   },
   {
@@ -159,6 +153,7 @@ const PRODUCTS = [
     features: ["Tipo headphone", "Bluetooth 5.4", "15 h de reproducción"],
     minQty: 10,
     images: [
+      "assets/img/productos/audifonos-bluetooth-baltic-te739.webp",
       "assets/img/productos/audifonos-bluetooth-baltic-te739.jpg",
       "assets/img/productos/audifonos-bluetooth-baltic-te739-2.jpg",
     ],
