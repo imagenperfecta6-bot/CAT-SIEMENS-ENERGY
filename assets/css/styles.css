@@ -1060,3 +1060,46 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
   .pdf-card{ padding:20px 14px; }
   .dropdown-menu{ min-width:220px; }
 }
+
+/* ---------- Página de lanzamientos ---------- */
+.launch-page{ padding-top:56px; }
+.launch-page .section-head{ margin-bottom:28px; }
+.launch-title{ font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.1; margin:6px 0 10px; }
+.launch-date{ font-size:.85rem; opacity:.7; }
+.card.is-launch .card-media{ background:#fff; }
+.card.is-launch .card-media img{ object-fit:contain; }
+.card.is-launch .card-desc:empty,
+.card.is-launch .card-features:empty{ display:none; }
+.card.is-launch .card-desc{ white-space:pre-line; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.card.is-launch .card-desc.is-open{ display:block; }
+.desc-toggle{ align-self:flex-start; background:none; border:none; padding:0; margin:0 0 10px; font:inherit; font-size:.8rem; font-weight:700; color:var(--purple); cursor:pointer; text-decoration:underline; }
+:root[data-theme="dark"] .desc-toggle{ color:#d9c6f5; }
+.launch-badge{ position:absolute; top:10px; left:10px; z-index:2; padding:4px 10px; border-radius:999px; font-size:.72rem; font-weight:700; background:#612783; color:#fff; }
+.launch-badge.is-transit{ background:#F5C518; color:#2b1a00; }
+.swatches{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 10px; font-size:.75rem; }
+.swatches span{ width:16px; height:16px; border-radius:50%; border:1px solid rgba(127,127,127,.55); }
+.load-more{ display:flex; justify-content:center; margin-top:32px; }
+.load-more button[hidden]{ display:none; }
+/* Con el enlace "Lanzamientos" el menú de escritorio necesita compactarse en pantallas medianas. */
+.nav-links a, .theme-toggle, .cart-chip{ white-space:nowrap; }
+@media (min-width:861px) and (max-width:1340px){
+  .navbar-inner{ padding:0 18px; gap:12px; }
+  .nav-links{ gap:16px; }
+  .brand-wordmark{ display:none; }
+  #themeToggleText, .cart-chip span:last-child{ display:none; }
+  .theme-toggle{ padding:9px; }
+}
+
+/* Botón "Lanzamientos" en la barra superior del catálogo (visible en todos los tamaños). */
+.launch-btn{ background:#F5C518; color:#2b1a00; font-weight:700; white-space:nowrap; box-shadow:0 4px 14px rgba(245,197,24,.35); }
+.launch-btn:hover{ background:#ffd43b; color:#2b1a00; }
+@media (max-width:560px){
+  .navbar-inner.has-launch{ padding:0 12px; gap:6px; }
+  .has-launch .brand-logo{ height:22px; }
+  .has-launch .brand-wordmark{ display:none; }
+  .has-launch .navbar-actions{ gap:6px; }
+  .has-launch .launch-btn{ padding:8px 10px; font-size:.76rem; }
+  .has-launch .cart-chip{ padding:8px 11px; }
+  .has-launch .theme-toggle{ padding:7px; }
+  .has-launch .hamburger{ width:32px; }
+}

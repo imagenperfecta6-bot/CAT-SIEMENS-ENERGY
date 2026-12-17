@@ -88,8 +88,30 @@ document.addEventListener("DOMContentLoaded", () => {
   function pricesVisible() {
     return isAuthed();
   }
+  // La página de lanzamientos (lanzamientos.html) usa este mismo archivo con su
+  // propia lista de productos, paginada. El catálogo principal usa PRODUCTS.
+  const PAGE_SIZE = window.LAUNCH_ITEMS ? 24 : 0;
+  const LIST = window.LAUNCH_ITEMS || PRODUCTS;
+  const CATS = window.LAUNCH_CATEGORIES || CATEGORIES;
+  let shown = PAGE_SIZE;
+
+  // Copia de cada lanzamiento agregado al carrito, para que el catálogo principal
+  // también lo pueda mostrar y cotizar sin cargar toda la lista de lanzamientos.
+  const SAVED_KEY = "ip7_omterra_lanzamientos";
+  function savedItems() {
+    try {
+      return JSON.parse(localStorage.getItem(SAVED_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function rememberItem(product) {
+    const all = savedItems();
+    all[product.id] = product;
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(all)); } catch (e) {}
+  }
   function productById(id) {
-    return PRODUCTS.find((p) => p.id === id);
+    return PRODUCTS.find((p) => p.id === id) || LIST.find((p) => p.id === id) || savedItems()[id];
   }
   function minQtyOf(product) {
     return product && product.minQty ? product.minQty : DEFAULT_MIN_QTY;
@@ -228,8 +250,44 @@ document.addEventListener("DOMContentLoaded", () => {
       featuresEl.appendChild(li);
     });
 
+    if (product.isLaunch) {
+      article.classList.add("is-launch");
+      const badge = document.createElement("span");
+      badge.className = "launch-badge" + (product.inTransit ? " is-transit" : "");
+      badge.textContent = product.inTransit ? "En camino" : "Nuevo";
+      media.appendChild(badge);
+
+      if (product.colors.length) {
+        const swatches = document.createElement("div");
+        swatches.className = "swatches";
+        product.colors.slice(0, 10).forEach(([name, hex]) => {
+          const dot = document.createElement("span");
+          dot.style.background = hex;
+          dot.title = name;
+          swatches.appendChild(dot);
+        });
+        if (product.colors.length > 10) swatches.append("+" + (product.colors.length - 10));
+        featuresEl.insertAdjacentElement("afterend", swatches);
+      }
+    }
+
+    if (product.isLaunch && product.description.length > 150) {
+      const descEl = node.querySelector(".card-desc");
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "desc-toggle";
+      more.textContent = "Ver descripción completa";
+      more.addEventListener("click", () => {
+        const open = descEl.classList.toggle("is-open");
+        more.textContent = open ? "Ver menos" : "Ver descripción completa";
+      });
+      descEl.insertAdjacentElement("afterend", more);
+    }
+
     const priceEl = node.querySelector(".card-price");
-    if (product.priceTiers && product.priceTiers.length) {
+    if (product.isLaunch) {
+      priceEl.remove();
+    } else if (product.priceTiers && product.priceTiers.length) {
       if (pricesVisible()) {
         priceEl.innerHTML = "";
         const list = document.createElement("ul");
@@ -291,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
     addBtn.addEventListener("click", () => {
       const qty = clampQty(qtyInput.value);
       cart[product.id] = qty;
+      if (product.isLaunch) rememberItem(product);
       saveCart();
       renderCartUI();
       addBtn.textContent = "✓ Agregado al carrito";
@@ -306,9 +365,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderCatalog() {
+    if (PAGE_SIZE) return renderPaged();
     catalogSections.innerHTML = "";
-    CATEGORIES.forEach((cat) => {
-      const products = PRODUCTS.filter((p) => p.category === cat.slug);
+    CATS.forEach((cat) => {
+      const products = LIST.filter((p) => p.category === cat.slug);
       if (!products.length) return;
 
       const section = document.createElement("section");
@@ -354,7 +414,49 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/[̀-ͯ]/g, "");
   }
 
+  // Lista de lanzamientos: se pinta por tandas para que la página cargue rápido.
+  function filteredItems() {
+    const query = normalize(searchInput.value.trim());
+    return LIST.filter((p) =>
+      (activeFilter === "todos" || p.category === activeFilter) &&
+      (!query || normalize(p.name + " " + p.description + " " + p.code).includes(query))
+    );
+  }
+
+  function renderPaged() {
+    const items = filteredItems();
+    const cat = CATS.find((c) => c.slug === activeFilter);
+    catalogSections.innerHTML = `
+      <section class="category-block">
+        <div class="category-block-head">
+          <div class="category-block-title"><h3>${cat ? cat.label : "Todos los lanzamientos"}</h3></div>
+          <span class="category-count">${items.length} producto${items.length !== 1 ? "s" : ""}</span>
+        </div>
+        <div class="grid"></div>
+        <div class="load-more"><button type="button" class="btn btn-outline btn-lg" id="loadMoreBtn">Ver más productos</button></div>
+      </section>
+    `;
+    const grid = catalogSections.querySelector(".grid");
+    const moreBtn = document.getElementById("loadMoreBtn");
+    function append(from, to) {
+      items.slice(from, to).forEach((p) => grid.appendChild(buildCard(p)));
+      moreBtn.hidden = to >= items.length;
+      observeCards();
+    }
+    moreBtn.addEventListener("click", () => {
+      append(shown, shown + PAGE_SIZE);
+      shown += PAGE_SIZE;
+    });
+    append(0, shown);
+    catalogSections.firstElementChild.hidden = items.length === 0;
+    noResults.hidden = items.length !== 0;
+  }
+
   function applyFilters() {
+    if (PAGE_SIZE) {
+      shown = PAGE_SIZE;
+      return renderPaged();
+    }
     const query = normalize(searchInput.value.trim());
     let visibleCount = 0;
 
@@ -387,7 +489,9 @@ document.addEventListener("DOMContentLoaded", () => {
       pill.classList.add("is-active");
       activeFilter = pill.dataset.filter;
       applyFilters();
-      if (activeFilter !== "todos") {
+      if (PAGE_SIZE) {
+        catalogSections.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (activeFilter !== "todos") {
         const target = document.getElementById("cat-" + activeFilter);
         if (target) {
           setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
@@ -445,6 +549,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const lineTotal = unitPrice * qty;
         grandTotal += lineTotal;
         priceHtml = `<span>${formatPrice(unitPrice)} c/u</span><strong>${formatPrice(lineTotal)}</strong>`;
+      } else if (product.isLaunch) {
+        priceHtml = "";
       } else {
         hasQuoteOnlyItem = true;
         priceHtml = `<span class="is-quote">Cotización especial</span>`;
@@ -466,7 +572,11 @@ document.addEventListener("DOMContentLoaded", () => {
       drawerList.appendChild(li);
     });
 
-    drawerTotal.hidden = ids.length === 0 || !pricesVisible();
+    // Si todo lo seleccionado son lanzamientos (sin precio), no se habla de precios.
+    const onlyLaunch = ids.length > 0 && ids.every((id) => productById(id)?.isLaunch);
+    drawerTotal.hidden = ids.length === 0 || !pricesVisible() || onlyLaunch;
+    const totalNote = document.querySelector(".drawer-total-note");
+    if (totalNote) totalNote.hidden = onlyLaunch;
     drawerTotalValue.textContent = formatPrice(grandTotal) + (hasQuoteOnlyItem ? " +" : "");
 
     drawerList.querySelectorAll("input").forEach((input) => {
@@ -514,7 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
     quoteModal.classList.remove("is-open");
     pricingNoticeModal.classList.remove("is-open");
     loginModal.classList.remove("is-open");
-    sizeGuideModal.classList.remove("is-open");
+    sizeGuideModal?.classList.remove("is-open");
     document.body.style.overflow = "";
   }
 
@@ -533,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Muestra el aviso de condiciones de precio una vez por sesión de navegación.
   const PRICING_NOTICE_KEY = "ip7_pricing_notice_seen";
   try {
-    if (!sessionStorage.getItem(PRICING_NOTICE_KEY)) {
+    if (!PAGE_SIZE && !sessionStorage.getItem(PRICING_NOTICE_KEY)) {
       setTimeout(() => openPanel(pricingNoticeModal), 900);
       sessionStorage.setItem(PRICING_NOTICE_KEY, "1");
     }
@@ -577,7 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const qty = cart[id];
       const hasTiers = product.priceTiers && product.priceTiers.length;
       const unitPrice = pricesVisible() ? unitPriceFor(product, qty) : null;
-      const priceText = (hasTiers && !pricesVisible())
+      const priceText = product.isLaunch ? "" : (hasTiers && !pricesVisible())
         ? "🔒 Inicia sesión"
         : (unitPrice != null
             ? `${formatPrice(unitPrice * qty)} (${formatPrice(unitPrice)} c/u)`
@@ -598,8 +708,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const cantidad = cart[id];
         const unitPrice = pricesVisible() ? unitPriceFor(p, cantidad) : null;
         if (unitPrice != null) grandTotal += unitPrice * cantidad;
-        else hasQuoteOnlyItem = true;
-        return { nombre: p.name, codigo: p.code, cantidad, unitPrice };
+        else if (!p.isLaunch) hasQuoteOnlyItem = true;
+        return { nombre: p.name, codigo: p.code, cantidad, unitPrice, isLaunch: !!p.isLaunch };
       })
       .filter(Boolean);
 
@@ -608,7 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const precioTxt = p.unitPrice != null
           ? `${formatPrice(p.unitPrice)} c/u — total ${formatPrice(p.unitPrice * p.cantidad)}`
           : (pricesVisible() ? "cotización especial" : "precio a confirmar por el ejecutivo");
-        return `• ${p.nombre} (${p.codigo}) — ${p.cantidad.toLocaleString("es-CO")} und. — ${precioTxt}`;
+        return `• ${p.nombre} (${p.codigo}) — ${p.cantidad.toLocaleString("es-CO")} und.` + (p.isLaunch ? "" : ` — ${precioTxt}`);
       })
       .join("\n");
 
@@ -625,8 +735,9 @@ document.addEventListener("DOMContentLoaded", () => {
       `Teléfono: ${formData.telefono}\n` +
       `Ciudad: ${formData.ciudad || "-"}\n\n` +
       `Productos:\n${lineasProductos || "(sin productos seleccionados)"}\n\n` +
-      `Valor total estimado: ${totalTxt}\n` +
-      `(Precio de referencia: no incluye IVA, fletes ni costos adicionales. Incluye 1 logo, 1 tinta, 1 marca. Sujeto a disponibilidad de inventario. Estos valores son simulados — la cotización final será compartida por su ejecutivo asignado.)\n\n` +
+      (productos.length && productos.every((p) => p.isLaunch) ? "" :
+        `Valor total estimado: ${totalTxt}\n` +
+        `(Precio de referencia: no incluye IVA, fletes ni costos adicionales. Incluye 1 logo, 1 tinta, 1 marca. Sujeto a disponibilidad de inventario. Estos valores son simulados — la cotización final será compartida por su ejecutivo asignado.)\n\n`) +
       `Comentarios: ${formData.comentarios || "-"}`;
 
     return { ...formData, productos, mensaje };
@@ -1086,7 +1197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshAccessUI();
     renderCatalog();
     renderCartUI();
-    applyFilters();
+    if (!PAGE_SIZE) applyFilters();
     // El catálogo se vuelve a construir para mostrar/ocultar precios; se marcan
     // las tarjetas como visibles de una vez para no repetir la animación de entrada.
     document.querySelectorAll(".card").forEach((c) => c.classList.add("in-view"));
@@ -1341,5 +1452,5 @@ document.addEventListener("DOMContentLoaded", () => {
   refreshAccessUI();
   renderCatalog();
   renderCartUI();
-  applyFilters();
+  if (!PAGE_SIZE) applyFilters();
 });
