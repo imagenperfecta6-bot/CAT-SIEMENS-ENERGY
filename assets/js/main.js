@@ -110,6 +110,16 @@ document.addEventListener("DOMContentLoaded", () => {
     all[product.id] = product;
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(all)); } catch (e) {}
   }
+  // Logo que el cliente puso con "Ponle tu logo", por producto.
+  const LOGOS_KEY = "ip7_omterra_logos";
+  function savedLogos() {
+    try { return JSON.parse(localStorage.getItem(LOGOS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function setLogo(id, name) {
+    const all = savedLogos();
+    if (name) all[id] = name; else delete all[id];
+    try { localStorage.setItem(LOGOS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
   function productById(id) {
     return PRODUCTS.find((p) => p.id === id) || LIST.find((p) => p.id === id) ||
       WORKED_ITEMS.find((p) => p.id === id) || savedItems()[id];
@@ -347,6 +357,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const addBtn = node.querySelector(".card-add");
+    if (product.isLaunch) {
+      const logoBtn = document.createElement("button");
+      logoBtn.type = "button";
+      logoBtn.className = "btn btn-outline btn-block card-logo";
+      logoBtn.textContent = "🎨 Ponle tu logo";
+      logoBtn.addEventListener("click", () => window.IP7Logo?.open(product));
+      addBtn.insertAdjacentElement("beforebegin", logoBtn);
+    }
     addBtn.addEventListener("click", () => {
       const qty = clampQty(qtyInput.value);
       cart[product.id] = qty;
@@ -563,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="drawer-item-info">
           <h5>${product.name}</h5>
           <span>${product.code}</span>
+          ${savedLogos()[id] ? `<span class="drawer-item-logo">Logo: ${savedLogos()[id]}</span>` : ""}
           <div class="drawer-item-controls">
             <input type="number" min="${itemMinQty}" max="50000" value="${cart[id]}" data-id="${id}">
             <button type="button" class="drawer-item-remove" data-id="${id}">Quitar</button>
@@ -596,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
     drawerList.querySelectorAll(".drawer-item-remove").forEach((btn) => {
       btn.addEventListener("click", () => {
         delete cart[btn.dataset.id];
+        setLogo(btn.dataset.id, null);
         saveCart();
         renderCartUI();
       });
@@ -695,7 +715,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ? `${formatPrice(unitPrice * qty)} (${formatPrice(unitPrice)} c/u)`
             : "Cotización especial");
       const li = document.createElement("li");
-      li.innerHTML = `<span>${product.name} <em style="color:var(--text-faint); font-style:normal;">(${product.code})</em> — ${qty.toLocaleString("es-CO")} und.</span><span>${priceText}</span>`;
+      li.innerHTML = `<span>${product.name} <em style="color:var(--text-faint); font-style:normal;">(${product.code})</em> — ${qty.toLocaleString("es-CO")} und.${savedLogos()[id] ? ` — Logo: ${savedLogos()[id]}` : ""}</span><span>${priceText}</span>`;
       quoteSummaryList.appendChild(li);
     });
   }
@@ -711,7 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const unitPrice = pricesVisible() ? unitPriceFor(p, cantidad) : null;
         if (unitPrice != null) grandTotal += unitPrice * cantidad;
         else if (!p.isLaunch) hasQuoteOnlyItem = true;
-        return { nombre: p.name, codigo: p.code, cantidad, unitPrice, isLaunch: !!p.isLaunch };
+        return { nombre: p.name, codigo: p.code, cantidad, unitPrice, isLaunch: !!p.isLaunch, logo: savedLogos()[id] || "" };
       })
       .filter(Boolean);
 
@@ -720,7 +740,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const precioTxt = p.unitPrice != null
           ? `${formatPrice(p.unitPrice)} c/u — total ${formatPrice(p.unitPrice * p.cantidad)}`
           : (pricesVisible() ? "cotización especial" : "precio a confirmar por el ejecutivo");
-        return `• ${p.nombre} (${p.codigo}) — ${p.cantidad.toLocaleString("es-CO")} und.` + (p.isLaunch ? "" : ` — ${precioTxt}`);
+        return `• ${p.nombre} (${p.codigo}) — ${p.cantidad.toLocaleString("es-CO")} und.` + (p.logo ? ` — Logo: ${p.logo}` : "") + (p.isLaunch ? "" : ` — ${precioTxt}`);
       })
       .join("\n");
 
@@ -1508,7 +1528,15 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCartUI();
     showToast(`${product.name} agregado al carrito (${cart[id].toLocaleString("es-CO")} und.)`);
   }
-  window.IP7 = { showProduct, addToCart };
+  function addWithLogo(product, qty, logo) {
+    cart[product.id] = qty;
+    rememberItem(product);
+    setLogo(product.id, logo);
+    saveCart();
+    renderCartUI();
+    showToast(`${product.name} agregado al carrito (${qty.toLocaleString("es-CO")} und.)`);
+  }
+  window.IP7 = { showProduct, addToCart, addWithLogo, qtyFor: (id) => cart[id] };
 
   /* ---------------------------------------------------------------------
      INIT
