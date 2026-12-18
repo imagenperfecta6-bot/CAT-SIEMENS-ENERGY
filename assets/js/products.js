@@ -414,7 +414,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 14900 },
     ],
     images: [
-      "assets/img/productos/botilito-sport-mu11.jpg",
+      "assets/img/productos/botilito-sport-mu11.webp",
       "assets/img/productos/botilito-sport-mu11-2.jpg",
     ],
   },
@@ -432,7 +432,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 8500 },
     ],
     images: [
-      "assets/img/productos/botilito-pvc-mu83.jpg",
+      "assets/img/productos/botilito-pvc-mu83.webp",
       "assets/img/productos/botilito-pvc-mu83-2.jpg",
     ],
   },
@@ -450,7 +450,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 6500 },
     ],
     images: [
-      "assets/img/productos/termo-hydra-mu332.jpg",
+      "assets/img/productos/termo-hydra-mu332.webp",
       "assets/img/productos/termo-hydra-mu332-2.jpg",
     ],
   },
