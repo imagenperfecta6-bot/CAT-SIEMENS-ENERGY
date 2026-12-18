@@ -111,7 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(all)); } catch (e) {}
   }
   function productById(id) {
-    return PRODUCTS.find((p) => p.id === id) || LIST.find((p) => p.id === id) || savedItems()[id];
+    return PRODUCTS.find((p) => p.id === id) || LIST.find((p) => p.id === id) ||
+      WORKED_ITEMS.find((p) => p.id === id) || savedItems()[id];
   }
   function minQtyOf(product) {
     return product && product.minQty ? product.minQty : DEFAULT_MIN_QTY;
@@ -574,7 +575,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Si todo lo seleccionado son lanzamientos (sin precio), no se habla de precios.
     const onlyLaunch = ids.length > 0 && ids.every((id) => productById(id)?.isLaunch);
-    drawerTotal.hidden = ids.length === 0 || !pricesVisible() || onlyLaunch;
+    // Sin ningún producto con precio no se muestra un total en $0.
+    drawerTotal.hidden = ids.length === 0 || !pricesVisible() || onlyLaunch || grandTotal === 0;
     const totalNote = document.querySelector(".drawer-total-note");
     if (totalNote) totalNote.hidden = onlyLaunch;
     drawerTotalValue.textContent = formatPrice(grandTotal) + (hasQuoteOnlyItem ? " +" : "");
@@ -722,7 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("\n");
 
-    const totalTxt = !pricesVisible()
+    const totalTxt = !pricesVisible() || grandTotal === 0
       ? "a confirmar por el ejecutivo"
       : formatPrice(grandTotal) + (hasQuoteOnlyItem ? " + ítems de cotización especial" : "");
 
@@ -1289,6 +1291,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const slide = document.createElement("div");
         slide.className = "wc-slide";
         slide.appendChild(img);
+        const item = WORKED_ITEMS.find((p) => p.id === "adicional-" + n);
+        if (item) {
+          img.alt = item.name;
+          slide.appendChild(buildWorkedActions(item));
+        }
         track.appendChild(slide);
         probeNext();
       };
@@ -1296,6 +1303,34 @@ document.addEventListener("DOMContentLoaded", () => {
       img.src = "assets/img/productos-adicionales/" + n + ".jpg";
     }
     probeNext();
+
+    // Nombre + botón "Agregar al carrito" debajo de cada foto.
+    function buildWorkedActions(item) {
+      const box = document.createElement("div");
+      box.className = "wc-info";
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary btn-sm wc-add";
+      btn.textContent = "Agregar al carrito";
+      btn.addEventListener("click", () => {
+        const qty = minQtyOf(item);
+        // Si ya estaba en el carrito, se respeta la cantidad que la persona puso.
+        if (!cart[item.id]) cart[item.id] = qty;
+        saveCart();
+        renderCartUI();
+        btn.textContent = "✓ Agregado";
+        btn.classList.add("is-added");
+        showToast(`${item.name} agregado al carrito (${cart[item.id].toLocaleString("es-CO")} und.)`);
+        setTimeout(() => {
+          btn.textContent = "Agregar al carrito";
+          btn.classList.remove("is-added");
+        }, 1800);
+      });
+      box.append(title, btn);
+      return box;
+    }
 
     function setup() {
       const viewport = wc.querySelector(".wc-viewport");

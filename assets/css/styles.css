@@ -1120,3 +1120,10 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
 @media (max-width:860px){
   .wa-fab{ right:16px; bottom:92px; width:54px; height:54px; }
 }
+
+/* Nombre y botón de cada foto del carrusel de productos adicionales */
+.wc-info{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:12px 6px 4px; text-align:center; }
+.wc-info h3{ margin:0; font-size:.95rem; line-height:1.3; min-height:2.6em; color:var(--text); }
+.wc-add{ width:100%; justify-content:center; }
+.wc-slide{ padding-bottom:10px; }
+.wc-arrow{ top:clamp(110px, 22vw, 150px); }

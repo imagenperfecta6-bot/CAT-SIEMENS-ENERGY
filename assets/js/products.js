@@ -462,7 +462,7 @@ const PRODUCTS = [
     description: "Este termo compacto de viaje te permite mantener caliente un espresso doble o un whisky con hielo durante horas. Con un diseño mejorado y un asa más amplia, la tapa de dos piezas mantiene tus bebidas a la temperatura ideal. Totalmente hermética y permite beber fácilmente.",
     features: ["Tapa de dos piezas", "Totalmente hermético", "Asa más amplia"],
     minQty: 10,
-    images: ["assets/img/productos/termo-stanley-cafe-to-go.webp"],
+    images: ["assets/img/productos/termo-stanley-cafe-to-go-stanley.png", "assets/img/productos/termo-stanley-cafe-to-go.webp"],
   },
   {
     id: "termo-stanley-iceflow",
@@ -1165,3 +1165,41 @@ const PRODUCTS = [
     images: ["assets/img/productos/dulces-chocolates.webp"],
   },
 ];
+
+// ---------------- PRODUCTOS ADICIONALES TRABAJADOS (carrusel) ----------------
+// Cada entrada corresponde a la foto assets/img/productos-adicionales/NN.jpg.
+// Sin precio: en el carrito salen como "Cotización especial".
+const WORKED_ITEMS = [
+  "Placa de reconocimiento en estuche",
+  "Botilito deportivo",
+  "Chaqueta acolchada",
+  "Kit chiva y café Quindío",
+  "Sombrero de paja con cinta tricolor",
+  "Sombrero blanco con cinta tricolor",
+  "Mochila Wayúu",
+  "Poncho Colombia",
+  "Parlante Bluetooth en bambú",
+  "Moneda conmemorativa",
+  "Termo con correa",
+  "Cable multicargador retráctil",
+  "Estuche para bolígrafos Swiss Peak",
+  "Gorra morada",
+  "Kit morral, vaso y libretas",
+  "Morral de viaje",
+  "Vaso térmico con tapa",
+  "Marcador de equipaje",
+  "Cinta métrica en bambú",
+  "Tula deportiva",
+  "Soporte para celular en bambú",
+  "Llavero silbato",
+].map((name, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return {
+    id: "adicional-" + n,
+    name,
+    code: "ADIC-" + n,
+    category: "adicionales",
+    minQty: 10,
+    images: ["assets/img/productos-adicionales/" + n + ".jpg"],
+  };
+});
