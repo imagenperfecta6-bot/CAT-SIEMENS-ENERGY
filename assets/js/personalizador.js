@@ -1,4 +1,4 @@
-// "Ponle tu logo": el cliente pone uno de los logos de Omterra sobre un lanzamiento,
+// "Ponle tu logo": el cliente pone uno de los logos de Omterra sobre un producto,
 // lo mueve, lo agranda o lo gira, descarga la imagen y agrega el producto al carrito.
 (() => {
   const SIZE = 1000; // lienzo cuadrado en el que se dibuja y se exporta
@@ -139,7 +139,7 @@
     $("#pzTitle").textContent = p.name;
     $(".pz-ref").textContent = "REF " + p.code;
     qtyInput.min = p.minQty || 20;
-    qtyInput.value = window.IP7.qtyFor(p.id) || p.minQty || 20;
+    qtyInput.value = window.IP7.qtyFor(p.id) || p.startQty || p.minQty || 20;
     status.textContent = "Cargando foto…";
     status.hidden = false;
     $(".pz-download").disabled = true;

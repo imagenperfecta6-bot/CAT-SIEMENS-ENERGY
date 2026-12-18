@@ -357,14 +357,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const addBtn = node.querySelector(".card-add");
-    if (product.isLaunch) {
-      const logoBtn = document.createElement("button");
-      logoBtn.type = "button";
-      logoBtn.className = "btn btn-outline btn-block card-logo";
-      logoBtn.textContent = "🎨 Ponle tu logo";
-      logoBtn.addEventListener("click", () => window.IP7Logo?.open(product));
-      addBtn.insertAdjacentElement("beforebegin", logoBtn);
-    }
+    const logoBtn = document.createElement("button");
+    logoBtn.type = "button";
+    logoBtn.className = "btn btn-outline btn-block card-logo";
+    logoBtn.textContent = "🎨 Ponle tu logo";
+    logoBtn.addEventListener("click", () => window.IP7Logo?.open({
+      ...product,
+      images: [images[activeIndex]], // la foto que el cliente está viendo
+      minQty,
+      startQty: clampQty(qtyInput.value),
+    }));
+    addBtn.insertAdjacentElement("beforebegin", logoBtn);
     addBtn.addEventListener("click", () => {
       const qty = clampQty(qtyInput.value);
       cart[product.id] = qty;
@@ -1530,7 +1533,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function addWithLogo(product, qty, logo) {
     cart[product.id] = qty;
-    rememberItem(product);
+    if (product.isLaunch) rememberItem(product);
     setLogo(product.id, logo);
     saveCart();
     renderCartUI();
