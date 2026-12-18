@@ -1067,7 +1067,9 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
 .launch-title{ font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.1; margin:6px 0 10px; }
 .launch-date{ font-size:.85rem; opacity:.7; }
 .card.is-launch .card-media{ background:#fff; }
-.card.is-launch .card-media img{ object-fit:contain; }
+/* la foto no ocupa toda la tarjeta (catalogo y lanzamientos): lleva margen y, en tarjetas anchas, altura maxima */
+.card .card-media:not(.is-placeholder){ aspect-ratio:auto; background:#fff; }
+.card .card-media:not(.is-placeholder) img{ object-fit:contain; height:auto; aspect-ratio:1/1; max-height:360px; padding:32px; box-sizing:border-box; display:block; }
 .card.is-launch .card-desc:empty,
 .card.is-launch .card-features:empty{ display:none; }
 .card.is-launch .card-desc{ white-space:pre-line; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
