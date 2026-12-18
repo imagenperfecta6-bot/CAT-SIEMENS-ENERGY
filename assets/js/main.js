@@ -1482,10 +1482,41 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------------------
+     ACCIONES PARA EL ASISTENTE (chatbot.js)
+     --------------------------------------------------------------------- */
+  function showProduct(id) {
+    if (PAGE_SIZE) {
+      // En lanzamientos no está el catálogo: se abre la página principal.
+      window.location.href = "index.html?producto=" + encodeURIComponent(id);
+      return;
+    }
+    document.querySelector('.pill[data-filter="todos"]').click();
+    searchInput.value = "";
+    applyFilters();
+    const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("is-found");
+    setTimeout(() => card.classList.remove("is-found"), 4000);
+  }
+  function addToCart(id, item) {
+    const product = item || productById(id);
+    if (!product) return;
+    if (!cart[id]) cart[id] = minQtyOf(product);
+    if (product.isLaunch) rememberItem(product);
+    saveCart();
+    renderCartUI();
+    showToast(`${product.name} agregado al carrito (${cart[id].toLocaleString("es-CO")} und.)`);
+  }
+  window.IP7 = { showProduct, addToCart };
+
+  /* ---------------------------------------------------------------------
      INIT
      --------------------------------------------------------------------- */
   refreshAccessUI();
   renderCatalog();
   renderCartUI();
   if (!PAGE_SIZE) applyFilters();
+  const wanted = new URLSearchParams(window.location.search).get("producto");
+  if (wanted && !PAGE_SIZE) setTimeout(() => showProduct(wanted), 600);
 });

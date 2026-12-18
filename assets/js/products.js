@@ -462,7 +462,7 @@ const PRODUCTS = [
     description: "Este termo compacto de viaje te permite mantener caliente un espresso doble o un whisky con hielo durante horas. Con un diseño mejorado y un asa más amplia, la tapa de dos piezas mantiene tus bebidas a la temperatura ideal. Totalmente hermética y permite beber fácilmente.",
     features: ["Tapa de dos piezas", "Totalmente hermético", "Asa más amplia"],
     minQty: 10,
-    images: ["assets/img/productos/termo-stanley-cafe-to-go-stanley.png", "assets/img/productos/termo-stanley-cafe-to-go.webp"],
+    images: ["assets/img/productos/termo-stanley-cafe-to-go-stanley.png"],
   },
   {
     id: "termo-stanley-iceflow",
@@ -1192,6 +1192,15 @@ const WORKED_ITEMS = [
   "Tula deportiva",
   "Soporte para celular en bambú",
   "Llavero silbato",
+  "Cuaderno argollado Omterra",
+  "Libreta de notas argollada",
+  "Bolsa plegable con estuche",
+  "Chaqueta acolchada negra",
+  "Chaqueta rompevientos gris",
+  "Chaqueta rompevientos negra",
+  "Bolsa de algodón ilustrada",
+  "Trofeo de cristal",
+  "Lanyard Omterra",
 ].map((name, i) => {
   const n = String(i + 1).padStart(2, "0");
   return {

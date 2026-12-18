@@ -1127,3 +1127,6 @@ h1,h2,h3,h4{ font-family:var(--font-head); font-weight:800; line-height:1.06; ma
 .wc-add{ width:100%; justify-content:center; }
 .wc-slide{ padding-bottom:10px; }
 .wc-arrow{ top:clamp(110px, 22vw, 150px); }
+
+/* Tarjeta señalada desde el asistente */
+.card.is-found{ outline:3px solid #f5c518; outline-offset:3px; }
