@@ -220,8 +220,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 4900 },
     ],
     images: [
-      "assets/img/productos/pad-mouse.jpg",
-      "assets/img/productos/pad-mouse-2.jpg",
+      "assets/img/productos/pad-mouse.webp",
+      "assets/img/productos/pad-mouse-2-omterra.jpg",
     ],
   },
   {
@@ -238,7 +238,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 13700 },
     ],
     images: [
-      "assets/img/productos/puerto-usb-einstein-te99.jpg",
+      "assets/img/productos/puerto-usb-einstein-te99.webp",
       "assets/img/productos/puerto-usb-einstein-te99-2.jpg",
     ],
   },
@@ -256,7 +256,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 13600 },
     ],
     images: [
-      "assets/img/productos/cable-multicargador-bambu-te535.jpg",
+      "assets/img/productos/cable-multicargador-bambu-te535.webp",
       "assets/img/productos/cable-multicargador-bambu-te535-2.jpg",
     ],
   },
@@ -274,7 +274,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 6700 },
     ],
     images: [
-      "assets/img/productos/soporte-celular-t629.jpg",
+      "assets/img/productos/soporte-celular-t629.webp",
       "assets/img/productos/soporte-celular-t629-2.jpg",
     ],
   },
@@ -292,7 +292,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 3400 },
     ],
     images: [
-      "assets/img/productos/boligrafo-dresde-es0166.jpg",
+      "assets/img/productos/boligrafo-dresde-es0166.webp",
       "assets/img/productos/boligrafo-dresde-es0166-2.jpg",
     ],
   },
@@ -309,7 +309,7 @@ const PRODUCTS = [
       { qty: "51 a 100", price: 5400 },
       { qty: "101 o más", price: 3900 },
     ],
-    images: ["assets/img/productos/boligrafo-touch-bp264.jpg"],
+    images: ["assets/img/productos/boligrafo-touch-bp264.webp"],
   },
   {
     id: "boligrafo-lamont",
@@ -325,7 +325,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 3300 },
     ],
     images: [
-      "assets/img/productos/boligrafo-lamont.jpg",
+      "assets/img/productos/boligrafo-lamont.webp",
       "assets/img/productos/boligrafo-lamont-2.jpg",
     ],
   },
@@ -343,7 +343,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 3400 },
     ],
     images: [
-      "assets/img/productos/boligrafo-ventfrost.jpg",
+      "assets/img/productos/boligrafo-ventfrost.webp",
       "assets/img/productos/boligrafo-ventfrost-2.jpg",
     ],
   },
@@ -360,7 +360,7 @@ const PRODUCTS = [
       { qty: "51 a 100", price: 5200 },
       { qty: "101 o más", price: 3400 },
     ],
-    images: ["assets/img/productos/boligrafo-croma-bp300.jpg"],
+    images: ["assets/img/productos/boligrafo-croma-bp300.webp"],
   },
   {
     id: "boligrafo-aldrich",
@@ -376,7 +376,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 2500 },
     ],
     images: [
-      "assets/img/productos/boligrafo-aldrich.jpg",
+      "assets/img/productos/boligrafo-aldrich.webp",
       "assets/img/productos/boligrafo-aldrich-2.jpg",
     ],
   },
@@ -394,7 +394,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 7900 },
     ],
     images: [
-      "assets/img/productos/set-resaltador-fingers-of419.jpg",
+      "assets/img/productos/set-resaltador-fingers-of419.webp",
       "assets/img/productos/set-resaltador-fingers-of419-2.jpg",
     ],
   },
@@ -462,10 +462,7 @@ const PRODUCTS = [
     description: "Este termo compacto de viaje te permite mantener caliente un espresso doble o un whisky con hielo durante horas. Con un diseño mejorado y un asa más amplia, la tapa de dos piezas mantiene tus bebidas a la temperatura ideal. Totalmente hermética y permite beber fácilmente.",
     features: ["Tapa de dos piezas", "Totalmente hermético", "Asa más amplia"],
     minQty: 10,
-    images: [
-      "assets/img/productos/termo-stanley-cafe-to-go-2.jpg",
-      "assets/img/productos/termo-stanley-cafe-to-go-3.jpg",
-    ],
+    images: ["assets/img/productos/termo-stanley-cafe-to-go.webp"],
   },
   {
     id: "termo-stanley-iceflow",
@@ -503,8 +500,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 20900 },
     ],
     images: [
-      "assets/img/productos/miniparaguas-so66.jpg",
       "assets/img/productos/miniparaguas-so66-2.jpg",
+      "assets/img/productos/miniparaguas-so66.jpg",
     ],
   },
   {
@@ -521,8 +518,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 36500 },
     ],
     images: [
-      "assets/img/productos/paraguas-trendy-so172.jpg",
       "assets/img/productos/paraguas-trendy-so172-2.jpg",
+      "assets/img/productos/paraguas-trendy-so172.jpg",
     ],
   },
   {
@@ -534,8 +531,8 @@ const PRODUCTS = [
     features: ["Apertura automática", "Mango de lujo en caucho", "Fibra de vidrio reforzada"],
     minQty: 10,
     images: [
-      "assets/img/productos/paraguas-fiori-so49.jpg",
       "assets/img/productos/paraguas-fiori-so49-2.jpg",
+      "assets/img/productos/paraguas-fiori-so49.jpg",
     ],
   },
   {
@@ -547,8 +544,8 @@ const PRODUCTS = [
     features: ["Apertura y cierre automático", "Protección UV", "Incluye bolsa"],
     minQty: 10,
     images: [
-      "assets/img/productos/paraguas-cloudy-pa0167.jpg",
       "assets/img/productos/paraguas-cloudy-pa0167-2.jpg",
+      "assets/img/productos/paraguas-cloudy-pa0167.jpg",
     ],
   },
 
@@ -674,7 +671,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 119000 },
     ],
     images: [
-      "assets/img/productos/morral-portatil-bo0312.jpg",
+      "assets/img/productos/morral-portatil-bo0312.webp",
       "assets/img/productos/morral-portatil-bo0312-2.jpg",
     ],
   },
@@ -692,8 +689,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 47900 },
     ],
     images: [
-      "assets/img/productos/morral-backpack-skylar-va1107.jpg",
       "assets/img/productos/morral-backpack-skylar-va1107-2.jpg",
+      "assets/img/productos/morral-backpack-skylar-va1107.jpg",
     ],
   },
   {
@@ -710,8 +707,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 37500 },
     ],
     images: [
-      "assets/img/productos/morral-backpack-river-va1049.jpg",
       "assets/img/productos/morral-backpack-river-va1049-2.jpg",
+      "assets/img/productos/morral-backpack-river-va1049.jpg",
     ],
   },
   {
@@ -746,8 +743,8 @@ const PRODUCTS = [
       { qty: "101 o más", price: 3500 },
     ],
     images: [
-      "assets/img/productos/bolsa-baxter-va404.jpg",
       "assets/img/productos/bolsa-baxter-va404-2.jpg",
+      "assets/img/productos/bolsa-baxter-va404.jpg",
     ],
   },
   {
@@ -797,7 +794,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 10400 },
     ],
     images: [
-      "assets/img/productos/organizador-viaje-va945.jpg",
+      "assets/img/productos/organizador-viaje-va945.webp",
       "assets/img/productos/organizador-viaje-va945-2.jpg",
     ],
   },
@@ -830,7 +827,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 12200 },
     ],
     images: [
-      "assets/img/productos/gorra-eco-cap16.jpg",
+      "assets/img/productos/gorra-eco-cap16.webp",
       "assets/img/productos/gorra-eco-cap16-2.jpg",
     ],
   },
@@ -909,7 +906,7 @@ const PRODUCTS = [
       { qty: "51 a 100", price: 58500 },
       { qty: "101 o más", price: 54900 },
     ],
-    images: ["assets/img/productos/camisas-oxford.jpg"],
+    images: ["assets/img/productos/camisas-oxford.webp"],
   },
   {
     id: "camisa-formal-hombre-ac",
@@ -973,7 +970,7 @@ const PRODUCTS = [
     description: "Comodidad, abrigo y estilo en un solo producto. Ideal para uniformes, eventos o promociones. Disponible en varios colores y tallas. Personalízalo con tu logo en bordado o estampado.",
     features: ["Cierre frontal", "Varios colores", "Bordado o estampado"],
     minQty: 10,
-    images: ["assets/img/productos/buso-abierto-gildan.jpg"],
+    images: ["assets/img/productos/buso-abierto-gildan.webp"],
   },
   {
     id: "buso-manga-larga-gildan",
@@ -999,7 +996,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 89900 },
     ],
     images: [
-      "assets/img/productos/chaqueta-urban-wear-va666.jpg",
+      "assets/img/productos/chaqueta-urban-wear-va666.webp",
       "assets/img/productos/chaqueta-urban-wear-va666-2.jpg",
     ],
   },
@@ -1033,7 +1030,7 @@ const PRODUCTS = [
     description: "Pin personalizado en litorrecina, ideal para llevar tu marca a todas partes con estilo y personalidad.",
     features: ["Litorrecina"],
     minQty: 10,
-    images: ["assets/img/productos/pin-litorrecina.jpg"],
+    images: ["assets/img/productos/pin-litorrecina.webp"],
   },
   {
     id: "placa-reconocimiento",
@@ -1043,7 +1040,7 @@ const PRODUCTS = [
     description: "Placa personalizada, ideal para reconocer el esfuerzo de tus colaboradores y personas que dejan huella. Un detalle significativo que celebra logros y compromiso.",
     features: ["Personalizada", "Reconocimiento de equipo"],
     minQty: 1,
-    images: ["assets/img/productos/placa-reconocimiento.jpg"],
+    images: ["assets/img/productos/placa-reconocimiento.webp"],
   },
   {
     id: "trofeo-base-pino",
@@ -1093,7 +1090,7 @@ const PRODUCTS = [
     description: "Medallas elaboradas en metal con acabado en baño de oro, ideales para premiaciones y reconocimientos especiales.",
     features: ["Acabado baño de oro", "Metal", "Premiaciones"],
     minQty: 1,
-    images: ["assets/img/productos/medallas-bano-oro.jpg"],
+    images: ["assets/img/productos/medallas-bano-oro.webp"],
   },
   {
     id: "cintas-carnet",
@@ -1145,7 +1142,7 @@ const PRODUCTS = [
     description: "Calendarios personalizados para tu empresa. Organiza, promociona y permanece presente todo el año.",
     features: ["A la medida", "Presencia todo el año"],
     minQty: 20,
-    images: ["assets/img/productos/calendario-personalizado.jpg"],
+    images: ["assets/img/productos/calendario-personalizado.webp"],
   },
   {
     id: "aguas-personalizadas",
@@ -1155,7 +1152,7 @@ const PRODUCTS = [
     description: "Refresca tu marca con estilo. Botellas con tu logo o mensaje, ideales para eventos, ferias, campañas o kits promocionales. Disponibles en diferentes tamaños y diseños.",
     features: ["Varios tamaños", "Ideal para kits", "Personalizable"],
     minQty: 1,
-    images: ["assets/img/productos/aguas-personalizadas.jpg"],
+    images: ["assets/img/productos/aguas-personalizadas.webp"],
   },
   {
     id: "dulces-chocolates",
@@ -1165,6 +1162,6 @@ const PRODUCTS = [
     description: "Endulza tu marca con detalles que encantan. Chocolates, caramelos y confites con tu logo o diseño especial. Perfectos para eventos, campañas, regalos corporativos y más.",
     features: ["Personalizable", "Ideal para eventos"],
     minQty: 1,
-    images: ["assets/img/productos/dulces-chocolates.jpg"],
+    images: ["assets/img/productos/dulces-chocolates.webp"],
   },
 ];
