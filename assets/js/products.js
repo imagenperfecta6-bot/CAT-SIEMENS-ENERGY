@@ -564,7 +564,7 @@ const PRODUCTS = [
       { qty: "101 o más", price: 5900 },
     ],
     images: [
-      "assets/img/productos/llavero-linterna-flat-ll83.jpg",
+      "assets/img/productos/llavero-linterna-flat-ll83.webp",
       "assets/img/productos/llavero-linterna-flat-ll83-2.jpg",
     ],
   },
